@@ -130,3 +130,36 @@ try_research.py    one real run
 requirements.txt
 requirements-dev.txt
 ```
+
+
+## Tracing (Langfuse)
+
+Every run can be traced with [Langfuse](https://langfuse.com) through its LangChain callback handler. A trace shows each step of the graph, the prompt and output of each model call, and the time, tokens and cost per step.
+
+```
+research agent run
+├── plan            (20b)  → article names to look up
+├── search × N      (20b)  → one per query, run in parallel
+└── write           (120b) → final answer with [n] citations
+```
+
+I traced two runs with `trace_demo.py`:
+
+| Run | Question | What the trace showed |
+|---|---|---|
+| Normal | Who designed the Sydney Opera House, and when did it open? | The planner returned 1 query. One `search` produced a cited note, and `write` produced the answer. |
+| Refusal | What is the weather in Almaty today? | <<fill in what you saw, e.g. the notes said "not in the articles" and the writer refused>> |
+
+I used the traces to check what the planner asked Wikipedia for, what each searcher noted, and where the time went.
+
+### Run it yourself
+
+```bash
+pip install langfuse
+export LANGFUSE_PUBLIC_KEY=...
+export LANGFUSE_SECRET_KEY=...
+export LANGFUSE_BASE_URL=https://cloud.langfuse.com   # or https://us.cloud.langfuse.com
+python trace_demo.py
+```
+
+ 
