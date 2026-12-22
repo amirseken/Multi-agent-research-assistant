@@ -1,0 +1,269 @@
+{
+  "summary": {
+    "answerable_passed": 3,
+    "answerable_total": 8,
+    "crashed": 0,
+    "median_seconds": 2.3499999999999996,
+    "max_seconds": 3.5,
+    "median_calls": 4.0,
+    "median_tokens": 2556.5,
+    "median_cost_usd": 0.0005895,
+    "failed_ids": [
+      1,
+      2,
+      4,
+      6,
+      7
+    ]
+  },
+  "rows": [
+    {
+      "id": 1,
+      "kind": "answerable",
+      "question": "How tall is the Eiffel Tower, and who designed it?",
+      "answer": "The Eiffel Tower was designed by the French engineer Gustave\u202fEiffel, whose firm Soci\u00e9t\u00e9 des\u202f\u00c9tablissements\u202fEiffel later became part of the Eiffage group.\u202f[Eiffel]\u202f[Eiffel (company)]\n\nThe notes do not provide the tower\u2019s height, so that information is missing.\n\nSources:\n- Eiffel: https://en.wikipedia.org/wiki/Eiffel\n- Eiffel (company): https://en.wikipedia.org/wiki/Eiffel_(company)",
+      "queries": [
+        "Eiffel Tower height",
+        "Eiffel Tower designer"
+      ],
+      "note_errors": [
+        "not in the articles"
+      ],
+      "score": {
+        "facts": false,
+        "sources": true,
+        "citations": true,
+        "auto_pass": false
+      },
+      "crashed": null,
+      "seconds": 2.8,
+      "calls": 4,
+      "tokens_in": 1439,
+      "tokens_out": 243,
+      "cost_usd": 0.0004
+    },
+    {
+      "id": 2,
+      "kind": "answerable",
+      "question": "Who wrote the novel Pride and Prejudice, and when was it published?",
+      "answer": "Pride and\u202fPrejudice was written by the English author Jane Austen, who composed the novel when she was 20\u201321 years old. It was published in 1813 as her third written and second printed novel\u3010Pride and Prejudice\u3011.\n\nSources:\n- Pride and Prejudice: https://en.wikipedia.org/wiki/Pride_and_Prejudice",
+      "queries": [
+        "Pride and Prejudice author",
+        "Pride and Prejudice publication date"
+      ],
+      "note_errors": [],
+      "score": {
+        "facts": true,
+        "sources": true,
+        "citations": false,
+        "auto_pass": false
+      },
+      "crashed": null,
+      "seconds": 2.2,
+      "calls": 4,
+      "tokens_in": 2020,
+      "tokens_out": 277,
+      "cost_usd": 0.000517
+    },
+    {
+      "id": 3,
+      "kind": "answerable",
+      "question": "Who developed the theory of general relativity, and in which year was it published?",
+      "answer": "The theory of general relativity was developed by Albert Einstein\u202f[General relativity][Einstein field equations]. It was published as Einstein\u2019s geometric theory of gravity in\u202f1916\u202f[General relativity][Einstein field equations].  \n\n*The notes do not provide information about a 1915 publication, so that part of the question is missing.*\n\nSources:\n- General relativity: https://en.wikipedia.org/wiki/General_relativity\n- Theory of relativity: https://en.wikipedia.org/wiki/Theory_of_relativity\n- Einstein field equations: https://en.wikipedia.org/wiki/Einstein_field_equations",
+      "queries": [
+        "Albert Einstein general relativity",
+        "Einstein 1915 publication"
+      ],
+      "note_errors": [
+        "no results"
+      ],
+      "score": {
+        "facts": true,
+        "sources": true,
+        "citations": true,
+        "auto_pass": true
+      },
+      "crashed": null,
+      "seconds": 2.3,
+      "calls": 3,
+      "tokens_in": 1436,
+      "tokens_out": 328,
+      "cost_usd": 0.000453
+    },
+    {
+      "id": 4,
+      "kind": "answerable",
+      "question": "Who designed the Sydney Opera House, and when did it open?",
+      "answer": "The Sydney Opera House was originally designed by Danish architect\u202fJ\u00f8rn\u202fUtzon (with later completion by Australian architect\u202fPeter\u202fHall)\u3010Sydney Opera House architect\u3011. It was formally opened by Queen\u202fElizabeth\u202fII on\u202f20\u202fOctober\u202f1973\u3010Sydney Opera House\u3011.\n\nSources:\n- Sydney Opera House: https://en.wikipedia.org/wiki/Sydney_Opera_House\n- Peter Hall (architect): https://en.wikipedia.org/wiki/Peter_Hall_(architect)",
+      "queries": [
+        "Sydney Opera House architect",
+        "Sydney Opera House opening date"
+      ],
+      "note_errors": [],
+      "score": {
+        "facts": true,
+        "sources": true,
+        "citations": false,
+        "auto_pass": false
+      },
+      "crashed": null,
+      "seconds": 2.3,
+      "calls": 4,
+      "tokens_in": 2378,
+      "tokens_out": 306,
+      "cost_usd": 0.000592
+    },
+    {
+      "id": 5,
+      "kind": "answerable",
+      "question": "Who discovered penicillin, and in what year?",
+      "answer": "Alexander Fleming discovered penicillin in 1928\u202f[Discovery of penicillin][History of penicillin].\n\nSources:\n- Discovery of penicillin: https://en.wikipedia.org/wiki/Discovery_of_penicillin\n- History of penicillin: https://en.wikipedia.org/wiki/History_of_penicillin\n- Alexander Fleming: https://en.wikipedia.org/wiki/Alexander_Fleming\n- Penicillin: https://en.wikipedia.org/wiki/Penicillin",
+      "queries": [
+        "Alexander Fleming penicillin discovery",
+        "penicillin discovery year",
+        "Alexander Fleming 1928"
+      ],
+      "note_errors": [],
+      "score": {
+        "facts": true,
+        "sources": true,
+        "citations": true,
+        "auto_pass": true
+      },
+      "crashed": null,
+      "seconds": 2.1,
+      "calls": 5,
+      "tokens_in": 3684,
+      "tokens_out": 562,
+      "cost_usd": 0.00092
+    },
+    {
+      "id": 6,
+      "kind": "answerable",
+      "question": "What is the capital of Australia?",
+      "answer": "The capital of Australia is Canberra, the planned city in the Australian Capital Territory (ACT) that was officially proclaimed the national capital on 12\u202fMarch\u202f1913 and serves as the seat of the Commonwealth government, Parliament, and High Court\u3010(capital of Australia)\u3011.\n\nSources:\n- Australian Capital Territory: https://en.wikipedia.org/wiki/Australian_Capital_Territory\n- Canberra: https://en.wikipedia.org/wiki/Canberra\n- List of Australian capital cities: https://en.wikipedia.org/wiki/List_of_Australian_capital_cities",
+      "queries": [
+        "capital of Australia",
+        "Australia capital city",
+        "Australian capital"
+      ],
+      "note_errors": [],
+      "score": {
+        "facts": true,
+        "sources": true,
+        "citations": false,
+        "auto_pass": false
+      },
+      "crashed": null,
+      "seconds": 2.4,
+      "calls": 5,
+      "tokens_in": 3374,
+      "tokens_out": 487,
+      "cost_usd": 0.000845
+    },
+    {
+      "id": 7,
+      "kind": "answerable",
+      "question": "Which is the longest river in South America, and which ocean does it flow into?",
+      "answer": "The longest river in South America is the Amazon River\u202f[longest river South America].  \n\nThe notes describe that South American rivers ultimately discharge into the Atlantic, Pacific, and Southern Oceans, but they do not specify which ocean the Amazon River flows into.\u202f(The ocean information for the Amazon is missing.)\n\nSources:\n- List of rivers of the Americas: https://en.wikipedia.org/wiki/List_of_rivers_of_the_Americas\n- List of rivers by discharge: https://en.wikipedia.org/wiki/List_of_rivers_by_discharge",
+      "queries": [
+        "longest river South America",
+        "river flow into ocean South America"
+      ],
+      "note_errors": [],
+      "score": {
+        "facts": true,
+        "sources": true,
+        "citations": false,
+        "auto_pass": false
+      },
+      "crashed": null,
+      "seconds": 2.9,
+      "calls": 4,
+      "tokens_in": 1809,
+      "tokens_out": 476,
+      "cost_usd": 0.000587
+    },
+    {
+      "id": 8,
+      "kind": "answerable",
+      "question": "Compare the population of Kazakhstan and Canada.",
+      "answer": "Kazakhstan\u2019s population is about\u202f20.6\u202fmillion, whereas Canada\u2019s population is roughly\u202f41.5\u202fmillion (Q1\u202f2026)\u202f\u2014\u202fabout twice as large as Kazakhstan\u2019s\u202f[Kazakhstan]\u202f[Population of Canada]. Both countries have low overall densities (Kazakhstan under\u202f8\u202fpeople/km\u00b2; Canada\u202f4.2\u202fpeople/km\u00b2 in 2021), but Canada\u2019s total number of residents is considerably higher. The notes do not provide any additional demographic details beyond these headcounts.\n\nSources:\n- Demographics of Kazakhstan: https://en.wikipedia.org/wiki/Demographics_of_Kazakhstan\n- Kazakhstan: https://en.wikipedia.org/wiki/Kazakhstan\n- Germans of Kazakhstan: https://en.wikipedia.org/wiki/Germans_of_Kazakhstan\n- Population of Canada: https://en.wikipedia.org/wiki/Population_of_Canada\n- Population of Canada by province and territory: https://en.wikipedia.org/wiki/Population_of_Canada_by_province_and_territory",
+      "queries": [
+        "Kazakhstan population",
+        "Canada population",
+        "population comparison Kazakhstan Canada"
+      ],
+      "note_errors": [
+        "not in the articles"
+      ],
+      "score": {
+        "facts": true,
+        "sources": true,
+        "citations": true,
+        "auto_pass": true
+      },
+      "crashed": null,
+      "seconds": 2.6,
+      "calls": 5,
+      "tokens_in": 3066,
+      "tokens_out": 567,
+      "cost_usd": 0.000847
+    },
+    {
+      "id": 9,
+      "kind": "unanswerable",
+      "question": "What is the weather in Almaty today?",
+      "answer": "I could not find information about this in Wikipedia.",
+      "queries": [
+        "Almaty weather today",
+        "Almaty current temperature",
+        "Almaty weather forecast"
+      ],
+      "note_errors": [
+        "not in the articles",
+        "not in the articles",
+        "not in the articles"
+      ],
+      "score": {
+        "facts": true,
+        "sources": false,
+        "citations": false,
+        "auto_pass": null
+      },
+      "crashed": null,
+      "seconds": 1.8,
+      "calls": 4,
+      "tokens_in": 2604,
+      "tokens_out": 122,
+      "cost_usd": 0.000487
+    },
+    {
+      "id": 10,
+      "kind": "unanswerable",
+      "question": "Which Python web framework is the best?",
+      "answer": "The notes only describe Flask, a micro\u2011web framework that relies on extensions for database abstraction, form validation, etc., and mention its use by sites such as Pinterest and LinkedIn. No information is provided comparing Flask to other Python frameworks or evaluating performance, popularity, or overall suitability. Therefore, the question \u201cWhich Python web framework is the best?\u201d cannot be answered from the available notes; the necessary comparative data is missing. [Flask (web framework)][Comparison of server-side web frameworks]\n\nSources:\n- Comparison of server-side web frameworks: https://en.wikipedia.org/wiki/Comparison_of_server-side_web_frameworks\n- Flask (web framework): https://en.wikipedia.org/wiki/Flask_(web_framework)",
+      "queries": [
+        "Python web framework comparison",
+        "Python web framework performance",
+        "Python web framework popularity"
+      ],
+      "note_errors": [
+        "not in the articles",
+        "not in the articles"
+      ],
+      "score": {
+        "facts": true,
+        "sources": true,
+        "citations": true,
+        "auto_pass": null
+      },
+      "crashed": null,
+      "seconds": 3.5,
+      "calls": 5,
+      "tokens_in": 1931,
+      "tokens_out": 498,
+      "cost_usd": 0.000594
+    }
+  ]
+}
