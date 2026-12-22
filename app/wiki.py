@@ -4,7 +4,7 @@ import os
 API = "https://en.wikipedia.org/w/api.php"
 
 
-MAX_CHARS = 1500
+MAX_CHARS = 3000
 
 def build_user_agent(contact: str) -> str:
     return f"ResearchAgentDemo/0.1 ({contact}) httpx"
@@ -28,7 +28,9 @@ def parse_results(data: dict, max_chars: int = MAX_CHARS) -> list[dict]:
     return results
 
 
-def search_wikipedia(query: str, limit: int = 3, client: httpx.Client | None = None) -> list[dict]:
+def search_wikipedia(
+    query: str, limit: int = 3, client: httpx.Client | None = None, max_chars: int = MAX_CHARS
+) -> list[dict]:
     """Search Wikipedia and return up to `limit` articles (intro text only)."""
     if not query.strip():
         return []
@@ -60,7 +62,7 @@ def search_wikipedia(query: str, limit: int = 3, client: httpx.Client | None = N
     try:
         response = client.get(API, params=params)
         response.raise_for_status()
-        return parse_results(response.json())
+        return parse_results(response.json(),max_chars )
     finally:
         if own_client:
             client.close()

@@ -57,3 +57,11 @@ def test_user_agent_has_contact():
     ua = build_user_agent("me@example.com")
     assert "me@example.com" in ua
     assert ua.startswith("ResearchAgentDemo/")
+
+def test_search_passes_max_chars_to_the_parser():
+    def handler(request):
+        return httpx.Response(200, json=SAMPLE)
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    results = search_wikipedia("x", client=client, max_chars=4)
+    assert [r["text"] for r in results] == ["Firs", "Seco"]

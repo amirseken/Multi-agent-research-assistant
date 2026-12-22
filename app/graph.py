@@ -22,17 +22,22 @@ class Plan(BaseModel):
     """A search plan for one research question."""
 
     queries: list[str] = Field(
-        description="1 to 3 short Wikipedia search queries (2 to 5 keywords each). "
-        "Each query must cover a different part of the question."
+        description="1 to 3 Wikipedia article names (for example 'Eiffel Tower' or 'Amazon River'). "
+        "Names only: no question words and no attributes such as height or population."
     )
 
-
 PLAN_PROMPT = (
-    "You plan research. Break the question into 1 to 3 separate Wikipedia searches.\n"
-    "Write each search as a few keywords, not as a sentence. "
-    "Do not repeat the same search twice.\n\n"
+    "You plan research using Wikipedia. Wikipedia search finds articles by their NAME, "
+    "so every search must be the name of one Wikipedia article: a person, place, thing, "
+    "work or event (for example 'Eiffel Tower', 'Amazon River', 'Kazakhstan').\n"
+    "Do not add words like height, population, designer or when. "
+    "The facts are read from the article later.\n"
+    "Choose the articles that together hold the facts needed to answer the question. "
+    "You may use your general knowledge to choose WHICH article to look up, "
+    "but do not answer the question. Use 1 to 3 searches and do not repeat one.\n\n"
     "Question: {question}"
 )
+
 
 def make_llm(model: str, max_tokens: int | None = None):
     return ChatOpenAI(

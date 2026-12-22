@@ -32,3 +32,11 @@ def test_plan_node_falls_back_to_the_question():
     node = make_plan_node(FakePlanner(["", "  "]))
     out = node({"question": "Who invented the telephone?"})
     assert out == {"queries": ["Who invented the telephone?"]}
+
+
+def test_the_plan_prompt_can_be_filled_in():
+    from app.graph import PLAN_PROMPT
+
+    text = PLAN_PROMPT.format(question="How tall is it?")
+    assert "How tall is it?" in text
+    assert "{" not in text
