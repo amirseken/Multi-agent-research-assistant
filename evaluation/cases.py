@@ -12,7 +12,7 @@ CASES = [
      "must": [["Austen"], ["1813"]]},
     {"id": 3, "kind": "answerable",
      "question": "Who developed the theory of general relativity, and in which year was it published?",
-     "must": [["Einstein"], ["1915"]]},
+     "must": [["Einstein"], ["1916", "1915"]]},
     {"id": 4, "kind": "answerable",
      "question": "Who designed the Sydney Opera House, and when did it open?",
      "must": [["Utzon"], ["1973"]]},

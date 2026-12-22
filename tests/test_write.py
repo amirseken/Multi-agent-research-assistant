@@ -6,7 +6,7 @@ class FakeReply:
 
 
 class FakeLLM:
-    def __init__(self, content="Tall [Eiffel Tower]."):
+    def __init__(self, content="Tall [1]."):
         self.content = content
         self.calls = 0
         self.last_prompt = ""
@@ -36,7 +36,9 @@ def test_no_usable_notes_gives_no_answer_and_no_model_call():
 
 def test_answer_is_model_text_plus_sources():
     out = make_write_node(FakeLLM())({"question": "q", "notes": [GOOD]})
-    assert out["answer"].startswith("Tall [Eiffel Tower].")
+  
+    assert out["answer"].startswith("Tall [1].")
+    assert "[1] Eiffel Tower: https://x/eiffel" in out["answer"]
     assert "Sources:" in out["answer"]
     assert "https://x/eiffel" in out["answer"]
 

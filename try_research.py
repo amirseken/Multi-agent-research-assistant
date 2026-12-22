@@ -21,3 +21,5 @@ for n in out["notes"]:
     print("note:", n["query"], "|", n["error"], "|", n["summary"][:120])
 print("\nANSWER:\n", out["answer"])
 print(f"\n{time.perf_counter() - start:.1f}s")
+
+ 

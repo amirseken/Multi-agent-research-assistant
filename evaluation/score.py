@@ -18,25 +18,25 @@ def split_answer(answer: str):
     return text, sources
 
 
-def listed_titles(sources: str) -> set[str]:
-    titles = set()
+def listed_numbers(sources: str) -> set[int]:
+    """Numbers of the lines like '[1] Title: https://...' in the Sources list."""
+    numbers = set()
     for line in sources.splitlines():
-        m = re.match(r"^- (.+?): (https?://\S+)$", line.strip())
+        m = re.match(r"^\[(\d+)\] (.+?): (https?://\S+)$", line.strip())
         if m:
-            titles.add(m.group(1))
-    return titles
+            numbers.add(int(m.group(1)))
+    return numbers
 
 
 def sources_ok(answer: str) -> bool:
-    return bool(listed_titles(split_answer(answer)[1]))
+    return bool(listed_numbers(split_answer(answer)[1]))
 
 
 def citations_ok(answer: str) -> bool:
-    """The text cites at least one [Title], and every cited title is in the Sources list."""
+    """The text cites at least one [n], and every cited number is in the Sources list."""
     text, sources = split_answer(answer)
-    cited = set(re.findall(r"\[([^\]]+)\]", text))
-    return bool(cited) and cited <= listed_titles(sources)
-
+    cited = {int(n) for n in re.findall(r"\[(\d+)\]", text)}
+    return bool(cited) and cited <= listed_numbers(sources)
 
 def score_case(case, answer):
     result = {

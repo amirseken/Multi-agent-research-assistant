@@ -1,6 +1,6 @@
 from evaluation.run import evaluate, summarize
 
-GOOD_ANSWER = "Tall [Eiffel Tower]. By Eiffel.\n\nSources:\n- Eiffel Tower: https://x/e"
+GOOD_ANSWER = "Tall [1]. By Eiffel.\n\nSources:\n[1] Eiffel Tower: https://x/e"
 CASES = [
     {"id": 1, "kind": "answerable", "question": "q1", "must": [["Eiffel"]]},
     {"id": 2, "kind": "answerable", "question": "q2", "must": [["Eiffel"]]},

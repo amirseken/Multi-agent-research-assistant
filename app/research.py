@@ -1,4 +1,4 @@
-
+import re
 from langgraph.types import Send
 from app.graph import ResearchState, make_plan_node
 from langgraph.graph import StateGraph, END, START
@@ -20,7 +20,7 @@ TIME_UP_HEADER = "Time limit reached, so here are the raw research notes instead
 
 WRITE_PROMPT = (
     "Answer the question using ONLY the research notes below.\n"
-    "Keep the [Title] citation markers that appear in the notes. "
+    "Keep the citation numbers like [1] that appear in the notes, and use only numbers that appear there. "
     "Do not add facts from your own knowledge. "
     "If the notes do not cover part of the question, say which part is missing. "
     "Write at most 120 words.\n\n"
@@ -28,31 +28,53 @@ WRITE_PROMPT = (
     "Notes:\n{notes}\n\n"
     "Querries that found nothing: {missing}"
 )
+ 
 
-def format_sources(notes: list[dict]) -> str:
-
-    """Build the Sources list in code, from the notes, so it can never be invented."""
-    seen, lines = set(), []
-
-    for n in notes:
-
-        for s in n["sources"]:
-
-            if s["url"] not in seen:
-
-                seen.add(s["url"])
-                lines.append(f"- {s['title']}: {s['url']}")
-
-    return "\n\nSources:\n" + "\n".join(lines) if lines else ""
+def number_sources(notes):
+    """The distinct sources across all notes, in order. Source number n is position n + 1."""
+    seen = set()
+    sources = []
+    for note in notes:
+        for source in note["sources"]:
+            if source["url"] in seen:
+                continue
+            seen.add(source["url"])
+            sources.append(source)
+               # skip a URL already in `seen`; otherwise add it to `seen` and to `sources`
+    return sources
 
 
+def number_citations(text, sources):
+    """Replace each [Title] with its number: [Eiffel Tower] becomes [1]."""
+    for n, source in enumerate(sources, start=1):
+        text = text.replace(f"[{source['title']}]", f"[{n}]")
+    return text
+
+
+def normalize_citations(text, count):
+    """Use ordinary brackets, and drop any marker that is not [1] to [count]."""
+    text = text.replace("【", "[").replace("】", "]")
+
+    def keep(match):
+        inside = match.group(1)
+        return match.group(0) if inside.isdigit() and 1 <= int(inside) <= count else ""
+
+    return re.sub(r"\[([^\[\]]*)\]", keep, text)
+
+
+def format_sources(sources):
+    """The numbered Sources list, built in code so it can never be invented."""
+    if not sources:
+        return ""
+    lines = []
+    for n, source in enumerate(sources, start=1):
+        lines.append(f"[{n}] {source['title']}: {source['url']}")   # "[n] Title: url", with the real values from `source`
+    return "\n\nSources:\n" + "\n".join(lines)
 
 def make_write_node(llm):
     def write(state):
-
         good_notes = []
         missing_queries = []
-        
         for note in state["notes"]:
             if note["summary"]:
                 good_notes.append(note)
@@ -64,17 +86,22 @@ def make_write_node(llm):
                 return {"answer": TIME_UP_NO_NOTES}
             return {"answer": NO_ANSWER}
 
+        sources = number_sources(good_notes)
+        notes_text = "\n".join(
+            f"- ({n['query']}) {number_citations(n['summary'], sources)}" for n in good_notes
+        )
+
         if is_expired(state.get("deadline")):  # no time left for another model call
-            raw = "\n".join(f"- ({n['query']}) {n['summary']}" for n in good_notes)
-            return {"answer": TIME_UP_HEADER + raw + format_sources(good_notes)}
+            return {"answer": TIME_UP_HEADER + notes_text + format_sources(sources)}
 
         prompt = WRITE_PROMPT.format(
             question=state["question"],
-            notes="\n".join(f"- ({n['query']}) {n['summary']}" for n in good_notes),
+            notes=notes_text,
             missing=", ".join(missing_queries) or "none",
         )
         text = llm.invoke(prompt).content.strip()
-        return {"answer": text + format_sources(good_notes)}
+        text = normalize_citations(text, len(sources))
+        return {"answer": text + format_sources(sources)}
 
     return write
 

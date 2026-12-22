@@ -1,19 +1,15 @@
 {
   "summary": {
-    "answerable_passed": 3,
+    "answerable_passed": 7,
     "answerable_total": 8,
     "crashed": 0,
     "median_seconds": 2.3499999999999996,
-    "max_seconds": 3.5,
+    "max_seconds": 4.4,
     "median_calls": 4.0,
-    "median_tokens": 2556.5,
-    "median_cost_usd": 0.0005895,
+    "median_tokens": 2748.0,
+    "median_cost_usd": 0.0006655000000000001,
     "failed_ids": [
-      1,
-      2,
-      4,
-      6,
-      7
+      3
     ]
   },
   "rows": [
@@ -21,14 +17,57 @@
       "id": 1,
       "kind": "answerable",
       "question": "How tall is the Eiffel Tower, and who designed it?",
-      "answer": "The Eiffel Tower was designed by the French engineer Gustave\u202fEiffel, whose firm Soci\u00e9t\u00e9 des\u202f\u00c9tablissements\u202fEiffel later became part of the Eiffage group.\u202f[Eiffel]\u202f[Eiffel (company)]\n\nThe notes do not provide the tower\u2019s height, so that information is missing.\n\nSources:\n- Eiffel: https://en.wikipedia.org/wiki/Eiffel\n- Eiffel (company): https://en.wikipedia.org/wiki/Eiffel_(company)",
+      "answer": "The Eiffel Tower is a 330\u2011metre lattice tower in Paris\u202f[1]. It was designed by the French civil engineer Gustave\u202fEiffel\u202f[3].\n\nSources:\n[1] Eiffel Tower: https://en.wikipedia.org/wiki/Eiffel_Tower\n[2] List of names on the Eiffel Tower: https://en.wikipedia.org/wiki/List_of_names_on_the_Eiffel_Tower\n[3] Gustave Eiffel: https://en.wikipedia.org/wiki/Gustave_Eiffel\n[4] Gustave Eiffel University: https://en.wikipedia.org/wiki/Gustave_Eiffel_University\n[5] Gustave Eiffel French School of Budapest: https://en.wikipedia.org/wiki/Gustave_Eiffel_French_School_of_Budapest",
       "queries": [
-        "Eiffel Tower height",
-        "Eiffel Tower designer"
+        "Eiffel Tower",
+        "Gustave Eiffel"
       ],
-      "note_errors": [
-        "not in the articles"
+      "note_errors": [],
+      "score": {
+        "facts": true,
+        "sources": true,
+        "citations": true,
+        "auto_pass": true
+      },
+      "crashed": null,
+      "seconds": 2.4,
+      "calls": 4,
+      "tokens_in": 2258,
+      "tokens_out": 510,
+      "cost_usd": 0.000665
+    },
+    {
+      "id": 2,
+      "kind": "answerable",
+      "question": "Who wrote the novel Pride and Prejudice, and when was it published?",
+      "answer": "Pride and\u202fPrejudice was written by Jane Austen and was first published in 1813\u202f[1].\n\nSources:\n[1] Pride and Prejudice: https://en.wikipedia.org/wiki/Pride_and_Prejudice\n[2] Pride and Prejudice (2026 TV series): https://en.wikipedia.org/wiki/Pride_and_Prejudice_(2026_TV_series)\n[3] Pride & Prejudice (2005 film): https://en.wikipedia.org/wiki/Pride_%26_Prejudice_(2005_film)",
+      "queries": [
+        "Pride and Prejudice"
       ],
+      "note_errors": [],
+      "score": {
+        "facts": true,
+        "sources": true,
+        "citations": true,
+        "auto_pass": true
+      },
+      "crashed": null,
+      "seconds": 2.0,
+      "calls": 3,
+      "tokens_in": 1522,
+      "tokens_out": 285,
+      "cost_usd": 0.000421
+    },
+    {
+      "id": 3,
+      "kind": "answerable",
+      "question": "Who developed the theory of general relativity, and in which year was it published?",
+      "answer": "Albert\u202fEinstein developed the theory of general relativity, which was published in 1916\u202f[1][4].\n\nSources:\n[1] Albert Einstein: https://en.wikipedia.org/wiki/Albert_Einstein\n[2] Hans Albert Einstein: https://en.wikipedia.org/wiki/Hans_Albert_Einstein\n[3] Einstein family: https://en.wikipedia.org/wiki/Einstein_family\n[4] General relativity: https://en.wikipedia.org/wiki/General_relativity\n[5] Introduction to general relativity: https://en.wikipedia.org/wiki/Introduction_to_general_relativity\n[6] Tests of general relativity: https://en.wikipedia.org/wiki/Tests_of_general_relativity",
+      "queries": [
+        "Albert Einstein",
+        "General theory of relativity"
+      ],
+      "note_errors": [],
       "score": {
         "facts": false,
         "sources": true,
@@ -36,47 +75,66 @@
         "auto_pass": false
       },
       "crashed": null,
-      "seconds": 2.8,
+      "seconds": 2.4,
       "calls": 4,
-      "tokens_in": 1439,
-      "tokens_out": 243,
-      "cost_usd": 0.0004
+      "tokens_in": 3237,
+      "tokens_out": 582,
+      "cost_usd": 0.000853
     },
     {
-      "id": 2,
+      "id": 4,
       "kind": "answerable",
-      "question": "Who wrote the novel Pride and Prejudice, and when was it published?",
-      "answer": "Pride and\u202fPrejudice was written by the English author Jane Austen, who composed the novel when she was 20\u201321 years old. It was published in 1813 as her third written and second printed novel\u3010Pride and Prejudice\u3011.\n\nSources:\n- Pride and Prejudice: https://en.wikipedia.org/wiki/Pride_and_Prejudice",
+      "question": "Who designed the Sydney Opera House, and when did it open?",
+      "answer": "The Sydney Opera House was designed by Danish architect J\u00f8rn\u202fUtzon, who won the 1957 competition and completed the revised design in 1961\u202f[1]. The building officially opened on 20\u202fOctober\u202f1973, when Queen Elizabeth\u202fII presided over the ceremony\u202f[4].\n\nSources:\n[1] J\u00f8rn Utzon: https://en.wikipedia.org/wiki/J%C3%B8rn_Utzon\n[2] Utzon Center: https://en.wikipedia.org/wiki/Utzon_Center\n[3] Jan Utzon: https://en.wikipedia.org/wiki/Jan_Utzon\n[4] Sydney Opera House: https://en.wikipedia.org/wiki/Sydney_Opera_House\n[5] Sydney Opera House Grand Organ: https://en.wikipedia.org/wiki/Sydney_Opera_House_Grand_Organ",
       "queries": [
-        "Pride and Prejudice author",
-        "Pride and Prejudice publication date"
+        "J\u00f8rn Utzon",
+        "Sydney Opera House"
       ],
       "note_errors": [],
       "score": {
         "facts": true,
         "sources": true,
-        "citations": false,
-        "auto_pass": false
+        "citations": true,
+        "auto_pass": true
       },
       "crashed": null,
-      "seconds": 2.2,
+      "seconds": 2.4,
       "calls": 4,
-      "tokens_in": 2020,
-      "tokens_out": 277,
-      "cost_usd": 0.000517
+      "tokens_in": 2208,
+      "tokens_out": 534,
+      "cost_usd": 0.000666
     },
     {
-      "id": 3,
+      "id": 5,
       "kind": "answerable",
-      "question": "Who developed the theory of general relativity, and in which year was it published?",
-      "answer": "The theory of general relativity was developed by Albert Einstein\u202f[General relativity][Einstein field equations]. It was published as Einstein\u2019s geometric theory of gravity in\u202f1916\u202f[General relativity][Einstein field equations].  \n\n*The notes do not provide information about a 1915 publication, so that part of the question is missing.*\n\nSources:\n- General relativity: https://en.wikipedia.org/wiki/General_relativity\n- Theory of relativity: https://en.wikipedia.org/wiki/Theory_of_relativity\n- Einstein field equations: https://en.wikipedia.org/wiki/Einstein_field_equations",
+      "question": "Who discovered penicillin, and in what year?",
+      "answer": "Sir Alexander Fleming discovered penicillin in 1928\u202f[1].\n\nSources:\n[1] Alexander Fleming: https://en.wikipedia.org/wiki/Alexander_Fleming",
       "queries": [
-        "Albert Einstein general relativity",
-        "Einstein 1915 publication"
+        "Alexander Fleming"
       ],
-      "note_errors": [
-        "no results"
+      "note_errors": [],
+      "score": {
+        "facts": true,
+        "sources": true,
+        "citations": true,
+        "auto_pass": true
+      },
+      "crashed": null,
+      "seconds": 2.4,
+      "calls": 3,
+      "tokens_in": 1141,
+      "tokens_out": 298,
+      "cost_usd": 0.000358
+    },
+    {
+      "id": 6,
+      "kind": "answerable",
+      "question": "What is the capital of Australia?",
+      "answer": "Canberra is the capital of Australia[1].\n\nSources:\n[1] Canberra: https://en.wikipedia.org/wiki/Canberra\n[2] HMAS Canberra: https://en.wikipedia.org/wiki/HMAS_Canberra",
+      "queries": [
+        "Canberra"
       ],
+      "note_errors": [],
       "score": {
         "facts": true,
         "sources": true,
@@ -86,42 +144,41 @@
       "crashed": null,
       "seconds": 2.3,
       "calls": 3,
-      "tokens_in": 1436,
-      "tokens_out": 328,
-      "cost_usd": 0.000453
+      "tokens_in": 1900,
+      "tokens_out": 241,
+      "cost_usd": 0.000464
     },
     {
-      "id": 4,
+      "id": 7,
       "kind": "answerable",
-      "question": "Who designed the Sydney Opera House, and when did it open?",
-      "answer": "The Sydney Opera House was originally designed by Danish architect\u202fJ\u00f8rn\u202fUtzon (with later completion by Australian architect\u202fPeter\u202fHall)\u3010Sydney Opera House architect\u3011. It was formally opened by Queen\u202fElizabeth\u202fII on\u202f20\u202fOctober\u202f1973\u3010Sydney Opera House\u3011.\n\nSources:\n- Sydney Opera House: https://en.wikipedia.org/wiki/Sydney_Opera_House\n- Peter Hall (architect): https://en.wikipedia.org/wiki/Peter_Hall_(architect)",
+      "question": "Which is the longest river in South America, and which ocean does it flow into?",
+      "answer": "The longest river in South America is the Amazon River, which is the world\u2019s second\u2011longest river system and drains a basin of about 7\u202fmillion\u202fkm\u00b2 across Brazil and several other countries [1]. It empties into the Atlantic Ocean [4].\n\nSources:\n[1] Amazon River: https://en.wikipedia.org/wiki/Amazon_River\n[2] Amazon river dolphin: https://en.wikipedia.org/wiki/Amazon_river_dolphin\n[3] Amazon basin: https://en.wikipedia.org/wiki/Amazon_basin\n[4] Atlantic Ocean: https://en.wikipedia.org/wiki/Atlantic_Ocean\n[5] Mid-Atlantic Ridge: https://en.wikipedia.org/wiki/Mid-Atlantic_Ridge",
       "queries": [
-        "Sydney Opera House architect",
-        "Sydney Opera House opening date"
+        "Amazon River",
+        "Atlantic Ocean"
       ],
       "note_errors": [],
       "score": {
         "facts": true,
         "sources": true,
-        "citations": false,
-        "auto_pass": false
+        "citations": true,
+        "auto_pass": true
       },
       "crashed": null,
       "seconds": 2.3,
       "calls": 4,
-      "tokens_in": 2378,
-      "tokens_out": 306,
-      "cost_usd": 0.000592
+      "tokens_in": 2955,
+      "tokens_out": 578,
+      "cost_usd": 0.000818
     },
     {
-      "id": 5,
+      "id": 8,
       "kind": "answerable",
-      "question": "Who discovered penicillin, and in what year?",
-      "answer": "Alexander Fleming discovered penicillin in 1928\u202f[Discovery of penicillin][History of penicillin].\n\nSources:\n- Discovery of penicillin: https://en.wikipedia.org/wiki/Discovery_of_penicillin\n- History of penicillin: https://en.wikipedia.org/wiki/History_of_penicillin\n- Alexander Fleming: https://en.wikipedia.org/wiki/Alexander_Fleming\n- Penicillin: https://en.wikipedia.org/wiki/Penicillin",
+      "question": "Compare the population of Kazakhstan and Canada.",
+      "answer": "Kazakhstan\u2019s population is about\u202f20.6\u202fmillion people\u202f[1], whereas Canada\u2019s population exceeds\u202f41\u202fmillion people\u202f[3]. Thus Canada has roughly double the number of inhabitants of Kazakhstan.\n\nSources:\n[1] Kazakhstan: https://en.wikipedia.org/wiki/Kazakhstan\n[2] Economy of Kazakhstan: https://en.wikipedia.org/wiki/Economy_of_Kazakhstan\n[3] Canada: https://en.wikipedia.org/wiki/Canada\n[4] Canadians: https://en.wikipedia.org/wiki/Canadians",
       "queries": [
-        "Alexander Fleming penicillin discovery",
-        "penicillin discovery year",
-        "Alexander Fleming 1928"
+        "Kazakhstan",
+        "Canada"
       ],
       "note_errors": [],
       "score": {
@@ -132,126 +189,44 @@
       },
       "crashed": null,
       "seconds": 2.1,
-      "calls": 5,
-      "tokens_in": 3684,
-      "tokens_out": 562,
-      "cost_usd": 0.00092
-    },
-    {
-      "id": 6,
-      "kind": "answerable",
-      "question": "What is the capital of Australia?",
-      "answer": "The capital of Australia is Canberra, the planned city in the Australian Capital Territory (ACT) that was officially proclaimed the national capital on 12\u202fMarch\u202f1913 and serves as the seat of the Commonwealth government, Parliament, and High Court\u3010(capital of Australia)\u3011.\n\nSources:\n- Australian Capital Territory: https://en.wikipedia.org/wiki/Australian_Capital_Territory\n- Canberra: https://en.wikipedia.org/wiki/Canberra\n- List of Australian capital cities: https://en.wikipedia.org/wiki/List_of_Australian_capital_cities",
-      "queries": [
-        "capital of Australia",
-        "Australia capital city",
-        "Australian capital"
-      ],
-      "note_errors": [],
-      "score": {
-        "facts": true,
-        "sources": true,
-        "citations": false,
-        "auto_pass": false
-      },
-      "crashed": null,
-      "seconds": 2.4,
-      "calls": 5,
-      "tokens_in": 3374,
-      "tokens_out": 487,
-      "cost_usd": 0.000845
-    },
-    {
-      "id": 7,
-      "kind": "answerable",
-      "question": "Which is the longest river in South America, and which ocean does it flow into?",
-      "answer": "The longest river in South America is the Amazon River\u202f[longest river South America].  \n\nThe notes describe that South American rivers ultimately discharge into the Atlantic, Pacific, and Southern Oceans, but they do not specify which ocean the Amazon River flows into.\u202f(The ocean information for the Amazon is missing.)\n\nSources:\n- List of rivers of the Americas: https://en.wikipedia.org/wiki/List_of_rivers_of_the_Americas\n- List of rivers by discharge: https://en.wikipedia.org/wiki/List_of_rivers_by_discharge",
-      "queries": [
-        "longest river South America",
-        "river flow into ocean South America"
-      ],
-      "note_errors": [],
-      "score": {
-        "facts": true,
-        "sources": true,
-        "citations": false,
-        "auto_pass": false
-      },
-      "crashed": null,
-      "seconds": 2.9,
       "calls": 4,
-      "tokens_in": 1809,
-      "tokens_out": 476,
-      "cost_usd": 0.000587
-    },
-    {
-      "id": 8,
-      "kind": "answerable",
-      "question": "Compare the population of Kazakhstan and Canada.",
-      "answer": "Kazakhstan\u2019s population is about\u202f20.6\u202fmillion, whereas Canada\u2019s population is roughly\u202f41.5\u202fmillion (Q1\u202f2026)\u202f\u2014\u202fabout twice as large as Kazakhstan\u2019s\u202f[Kazakhstan]\u202f[Population of Canada]. Both countries have low overall densities (Kazakhstan under\u202f8\u202fpeople/km\u00b2; Canada\u202f4.2\u202fpeople/km\u00b2 in 2021), but Canada\u2019s total number of residents is considerably higher. The notes do not provide any additional demographic details beyond these headcounts.\n\nSources:\n- Demographics of Kazakhstan: https://en.wikipedia.org/wiki/Demographics_of_Kazakhstan\n- Kazakhstan: https://en.wikipedia.org/wiki/Kazakhstan\n- Germans of Kazakhstan: https://en.wikipedia.org/wiki/Germans_of_Kazakhstan\n- Population of Canada: https://en.wikipedia.org/wiki/Population_of_Canada\n- Population of Canada by province and territory: https://en.wikipedia.org/wiki/Population_of_Canada_by_province_and_territory",
-      "queries": [
-        "Kazakhstan population",
-        "Canada population",
-        "population comparison Kazakhstan Canada"
-      ],
-      "note_errors": [
-        "not in the articles"
-      ],
-      "score": {
-        "facts": true,
-        "sources": true,
-        "citations": true,
-        "auto_pass": true
-      },
-      "crashed": null,
-      "seconds": 2.6,
-      "calls": 5,
-      "tokens_in": 3066,
-      "tokens_out": 567,
-      "cost_usd": 0.000847
+      "tokens_in": 2931,
+      "tokens_out": 552,
+      "cost_usd": 0.000787
     },
     {
       "id": 9,
       "kind": "unanswerable",
       "question": "What is the weather in Almaty today?",
-      "answer": "I could not find information about this in Wikipedia.",
+      "answer": "The provided notes contain no information about today\u2019s weather in Almaty, so that part of the question cannot be answered. The notes only describe Almaty\u2019s location, population, history, cultural status, landmarks, and transit system.\n\nSources:\n[1] Almaty: https://en.wikipedia.org/wiki/Almaty\n[2] Almaty Metro: https://en.wikipedia.org/wiki/Almaty_Metro\n[3] Almaty International Airport: https://en.wikipedia.org/wiki/Almaty_International_Airport",
       "queries": [
-        "Almaty weather today",
-        "Almaty current temperature",
-        "Almaty weather forecast"
+        "Almaty"
       ],
-      "note_errors": [
-        "not in the articles",
-        "not in the articles",
-        "not in the articles"
-      ],
+      "note_errors": [],
       "score": {
         "facts": true,
-        "sources": false,
+        "sources": true,
         "citations": false,
         "auto_pass": null
       },
       "crashed": null,
-      "seconds": 1.8,
-      "calls": 4,
-      "tokens_in": 2604,
-      "tokens_out": 122,
-      "cost_usd": 0.000487
+      "seconds": 2.2,
+      "calls": 3,
+      "tokens_in": 1454,
+      "tokens_out": 326,
+      "cost_usd": 0.000436
     },
     {
       "id": 10,
       "kind": "unanswerable",
       "question": "Which Python web framework is the best?",
-      "answer": "The notes only describe Flask, a micro\u2011web framework that relies on extensions for database abstraction, form validation, etc., and mention its use by sites such as Pinterest and LinkedIn. No information is provided comparing Flask to other Python frameworks or evaluating performance, popularity, or overall suitability. Therefore, the question \u201cWhich Python web framework is the best?\u201d cannot be answered from the available notes; the necessary comparative data is missing. [Flask (web framework)][Comparison of server-side web frameworks]\n\nSources:\n- Comparison of server-side web frameworks: https://en.wikipedia.org/wiki/Comparison_of_server-side_web_frameworks\n- Flask (web framework): https://en.wikipedia.org/wiki/Flask_(web_framework)",
+      "answer": "The \u201cbest\u201d framework depends on the project\u2019s needs:\n\n* **Django** \u2013 a full\u2011featured, batteries\u2011included framework that follows the MTV pattern, emphasizes reusability, rapid development and provides an automatic admin CRUD interface\u202f[1]. It is ideal for complex, database\u2011driven sites.  \n* **Flask** \u2013 a lightweight micro\u2011framework that requires extensions for ORM, forms, authentication, etc., giving developers maximum flexibility\u202f[3]. It is suited for small or highly customized applications.  \n* **FastAPI** \u2013 focused on building HTTP\u2011based service APIs; it uses Pydantic and type hints for data validation and auto\u2011generates OpenAPI docs\u202f[5]. It excels for high\u2011performance API services.\n\nThus, no single framework is universally \u201cbest\u201d; the choice should match the specific requirements (full\u2011stack site vs. lightweight app vs. API service).\n\nSources:\n[1] Django (web framework): https://en.wikipedia.org/wiki/Django_(web_framework)\n[2] Simon Willison: https://en.wikipedia.org/wiki/Simon_Willison\n[3] Flask (web framework): https://en.wikipedia.org/wiki/Flask_(web_framework)\n[4] Armin Ronacher: https://en.wikipedia.org/wiki/Armin_Ronacher\n[5] FastAPI: https://en.wikipedia.org/wiki/FastAPI",
       "queries": [
-        "Python web framework comparison",
-        "Python web framework performance",
-        "Python web framework popularity"
+        "Django (web framework)",
+        "Flask (web framework)",
+        "FastAPI"
       ],
-      "note_errors": [
-        "not in the articles",
-        "not in the articles"
-      ],
+      "note_errors": [],
       "score": {
         "facts": true,
         "sources": true,
@@ -259,11 +234,11 @@
         "auto_pass": null
       },
       "crashed": null,
-      "seconds": 3.5,
+      "seconds": 4.4,
       "calls": 5,
-      "tokens_in": 1931,
-      "tokens_out": 498,
-      "cost_usd": 0.000594
+      "tokens_in": 2026,
+      "tokens_out": 728,
+      "cost_usd": 0.000756
     }
   ]
 }

@@ -1,8 +1,10 @@
 from evaluation.score import citations_ok, facts_ok, score_case, sources_ok
 
+
+
 GOOD = (
-    "The tower is 330 m tall [Eiffel Tower]. Gustave Eiffel's company built it [Eiffel Tower]."
-    "\n\nSources:\n- Eiffel Tower: https://en.wikipedia.org/wiki/Eiffel_Tower"
+    "The tower is 330 m tall [1]. Gustave Eiffel's company built it [1]."
+    "\n\nSources:\n[1] Eiffel Tower: https://en.wikipedia.org/wiki/Eiffel_Tower"
 )
 CASE = {"kind": "answerable", "must": [["330", "324"], ["Eiffel"]]}
 
@@ -30,7 +32,7 @@ def test_citations_must_match_the_sources_list():
 
 
 def test_a_citation_missing_from_the_sources_fails():
-    bad = "Tall [Eiffel Tower]. Old [Paris].\n\nSources:\n- Eiffel Tower: https://x/e"
+    bad = "Tall [1]. Old [2].\n\nSources:\n[1] Eiffel Tower: https://x/e"
     assert not citations_ok(bad)
 
 
@@ -50,3 +52,8 @@ def test_a_missing_fact_fails_automatically():
 def test_unanswerable_cases_are_left_to_manual_review():
     result = score_case({"kind": "unanswerable", "must": []}, "I could not find it.")
     assert result["auto_pass"] is None
+
+
+def test_the_old_title_style_no_longer_counts_as_a_citation():
+    old = "Tall [Eiffel Tower].\n\nSources:\n[1] Eiffel Tower: https://x/e"
+    assert not citations_ok(old)
