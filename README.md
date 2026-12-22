@@ -104,10 +104,9 @@ Cost is an estimate at Groq's paid rates; the free tier costs nothing. The full 
 ## Next steps
 
 - [x] Numbered citations checked in code
+- [x] Tracing with Langfuse, with two published traces
 - [ ] A fresh, held-out question set (5 to 10 new questions), run once
-- [ ] List only the sources the answer actually cites
-- [ ] Tracing with Langfuse, with two published traces
-- [ ] A search-read-search loop for multi-hop questions
+
 
 ## Project layout
 
